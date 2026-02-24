@@ -1,10 +1,49 @@
 .App-header {
     display: flex;
-    justify-content: center;
-    flex-direction: column;
+    justify-content: space-between;
+    flex-direction: row;
     align-items: center;
-    padding: 20px;
-    font-size: 2em;
-    font-weight: bold;
-    margin-bottom: 5rem;
+    padding: 20px 40px;
+    gap: 24px;
+    margin-bottom: 2rem;
+    margin-top : 2rem;
+}
+
+.logo-container {
+    flex-shrink: 0;
+}
+
+.Logo-pokemon {
+    height: 50px;
+    width: auto;
+}
+
+.App-header select {
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: 500;
+    border-radius: 8px;
+    background-color: white;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 100px;
+    flex-shrink: 0;
+}
+
+.SearchBar {
+    flex: 1;
+    max-width: 100%;
+    margin: 0 24px;
+}
+
+.SearchBar input {
+    width: 100%;
+    padding: 12px 20px;
+    font-size: 16px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+    box-sizing: border-box;
 }

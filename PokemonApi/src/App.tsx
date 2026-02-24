@@ -1,19 +1,15 @@
+import React from 'react';
 import './styles/App.css'
-import { Header } from './components/header.tsx'
-import { Cards } from './components/cards.tsx'
+import { LocaleProvider } from './context/LocaleContext.tsx';
+import { AppRouter } from './router';
 
 function App() {
-
+    const [language, setLanguage] = React.useState('fr');
+  
   return (
-    <>
-    <header>
-      <Header/>
-    </header>
-
-    <body>
-      <Cards/>
-    </body>
-    </>
+      <LocaleProvider value= {{ language, setLanguage }}>
+        <AppRouter />
+      </LocaleProvider>
   )
 }
 

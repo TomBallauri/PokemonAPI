@@ -1,33 +1,40 @@
 import React from 'react';
 import pokemonLogo from '../assets/logo.svg';
+import { useLocale } from '../context/LocaleContext';
 import '../styles/header.css';
 
-export const Header: React.FC = () => {
-    const [language, setLanguage] = React.useState('fr');
-    const [searchTerm, setSearchTerm] = React.useState('');
 
+export const Header: React.FC = () => {
+    const [searchTerm, setSearchTerm] = React.useState('');
+    const {language , setLanguage } = useLocale()
+    
     return (
         <header className="App-header">
-            <div>
-                <a target="_blank" rel="noopener noreferrer">
+            <div className="logo-container">
+                <button 
+                    onClick={() => location.href = '/'}
+                    className="logo-button"
+                >
                     <img src={pokemonLogo} className="Logo-pokemon" alt="Pokemon logo" />
-                </a>
+                </button>
             </div>
-            <select value={language} onChange={(e) => setLanguage(e.target.value)}>
-                <option value="fr">fr</option>
-                <option value="eng">eng</option>
-                <option value="jp">jp</option>
-            </select>
-        <div className='SearchBar'>
-            <search>
+            <div className='SearchBar'>
                 <input 
                     type="text" 
-                    placeholder="Search Pokemon..." 
+                    placeholder="Enter a pokemon name" 
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                 />
-            </search>
-        </div>
+            </div>
+            <select value={language} onChange={(e) => setLanguage(e.target.value)}>
+                <option value="fr">fr</option>
+                <option value="en">en</option>
+                <option value="ja">ja</option>
+                <option value="it">it</option>
+                <option value="es">es</option>
+                <option value="de">de</option>
+                <option value="ko">ko</option>
+            </select>
         </header>
     );
 };
