@@ -1,7 +1,8 @@
+import React from 'react';
 import { PokemonDetail } from '../components/PokemonDetail';
 
-function PokemonDetailPage() {
+const PokemonDetailPage: React.FC = () => {
   return <PokemonDetail />;
-}
+};
 
 export default PokemonDetailPage;
